@@ -2,7 +2,7 @@
 
 WHY THIS EXISTS
 ---------------
-`README.md` and `report/REPORT.md` quote accuracies, intervals, AUROCs, counts
+`README.md`, `report/REPORT.md` and the guide in `docs/` quote accuracies, intervals, AUROCs, counts
 and p-values in running text. Prose drifts: a number gets edited, an experiment
 gets re-run, and the sentence keeps the old value while looking exactly as
 authoritative as it did before. Nothing in a normal test suite catches that,
@@ -50,6 +50,7 @@ only guard against it is that the tables are generated rather than typed.
 
 from __future__ import annotations
 
+import glob
 import json
 import os
 import re
@@ -57,7 +58,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
-DOCS = (os.path.join(ROOT, "README.md"), os.path.join(ROOT, "report", "REPORT.md"))
+# The learner's guide in docs/ quotes the same results, so it is checked too.
+DOCS = (os.path.join(ROOT, "README.md"), os.path.join(ROOT, "report", "REPORT.md")) + tuple(
+    sorted(glob.glob(os.path.join(ROOT, "docs", "*.md"))))
 
 # Numbers that are correctly not in results.json, each with the reason it is
 # here. A reader who doubts one can check it against the source named.
@@ -93,7 +96,7 @@ ALLOWED = {
     "117": "features computed", "115": "features modelled", "37": "gait features",
     "6": "cop features",
     "1": "the TUGT feature",
-    "4": "feature groups",
+    "4": "feature groups, and the top score of one Berg item (docs/01)",
     # The window arm's geometry, from src/features.py.
     "1,724": "windows",
     "36": "windows per participant rounded, and the Hollman swing percentage",
@@ -116,7 +119,8 @@ ALLOWED = {
     # Quoted from the upstream paper's abstract, which is all that was readable.
     "95.57": "the Conv-LSTM figure in the upstream abstract",
     # Method constants, from the code.
-    "1.0": "the fixed regularisation strength C", "0": "the seed",
+    "1.0": "the fixed regularisation strength C",
+    "0": "the seed, and the lowest score of one Berg item (docs/01)",
     "20,000": "permutation shuffles", "256": "Welch segment length",
     "12.8": "that segment in seconds", "64": "pressure features, and the minimum PSD block in samples",
     "3.2": "that block in seconds", "0.3": "the frequency it resolves to",
@@ -151,6 +155,9 @@ NUM = re.compile(r"(?<![\w.])(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)(?![\w])")
 STRUCTURAL = (
     re.compile(r"^#{1,6}\s+\d+(?:\.\d+)*"),          # "### 5.3 Where the ..."
     re.compile(r"\bsections?\s+\d+(?:\.\d+)*", re.I),  # "section 5.3", "sections 6 and 7"
+    re.compile(r"\bchapters?\s+\d+", re.I),            # "chapter 3" in docs/
+    re.compile(r"\]\([^)]*\)"),                        # a link target, "(02-from-....md)"
+    re.compile(r"\[\d+\.\s"),                          # a link label, "[2. From pressure ...]"
     re.compile(r"\b\d{4}-\d{2}-\d{2}\b"),             # 2020-08-10
     re.compile(r"\bdoi:\S+"),                          # doi:10.1109/...
     re.compile(r"\bBIBM\d+\.\d+\.\d+"),

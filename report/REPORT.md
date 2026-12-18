@@ -525,7 +525,7 @@ lengths, come from `src/dataset.py`'s audit.
 
 That last sentence is a claim about this document, so there is a script that checks it.
 `src/check_numbers.py` renders every value in both JSON files the way the prose writes numbers,
-scans this report and the README for number-shaped tokens, and reports any it cannot account
+scans this report, the README and the guide in `docs/` for number-shaped tokens, and reports any it cannot account
 for. Numbers that correctly do not come from `results.json`, such as the published gait figures
 in section 5.3 and the counts describing the raw files, sit in an allow-list in that script with
 the reason for each one written beside it. It checks that a quoted number exists in the results,

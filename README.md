@@ -28,6 +28,10 @@ given the Berg Balance Scale, a fourteen-task balance assessment scored out of 5
 scoring under 40 was placed in the high-risk group. So the question this dataset can answer is
 "can an insole tell who scores low on a balance test", and not "can an insole predict a fall".
 
+**How a model is judged.** A model is a rule learned from examples. It is trained on people
+whose group is already known, then tested on people it has not seen, and its score is the share
+of those it gets right. Only that second score says whether it would work on a new patient.
+
 **Why a model has to be tested on strangers.** Each walk is cut into ten-second pieces, called
 windows, each starting five seconds after the one before it, so neighbouring windows share half
 their readings. One person produces about 36 of them, and those 36 look alike, because they are
@@ -37,7 +41,7 @@ most of. It can score well by recognising the walker. It never has to learn anyt
 balance.
 
 **The experiment this repository exists for.** The same 1,724 windows. The same 115 measurements
-taken from them. The same classifier, trained the same way. Two ways of dividing them:
+taken from them. The same model, trained the same way. Two ways of dividing them:
 
 | | Accuracy |
 |---|---|
@@ -58,8 +62,8 @@ differed from one day to the next, and the dataset does not record what did, giv
 second way to guess. Hold out a whole day at a time instead of one person and accuracy falls
 from 75.00% to **62.50%**, which is six people fewer. Train on the 26 recorded in 2020 and test
 on the 22 recorded in 2021, and it gets **63.64%**, or 14 people of 22, where ignoring the data
-and calling everyone high risk would get 13. One person better, on a sample of 22. Nothing is
-shown either way by that.
+and calling everyone high risk would get 13. One person better on a sample of 22 is too small a
+margin to show anything either way.
 
 **A stopwatch beats the insoles.** The Timed Up and Go test is one minute of work: stand up from
 a chair, walk three metres, turn, walk back, sit down, while somebody times it. That single
@@ -70,6 +74,9 @@ None of this says plantar pressure is useless. It says that on 48 people a short
 real but modest information about Berg-defined balance group, that one minute with a stopwatch
 carries more, and that a headline of 97.68% can be produced on this dataset without using any
 of that information at all.
+
+The ideas behind all of this, from the gait cycle to confidence intervals, are explained from
+scratch in the [learner's guide](docs/README.md).
 
 ## The headline
 
@@ -174,28 +181,50 @@ in the feature pipeline moves the primary arm across a nineteen-point range on i
 most of that interval, so the preprocessing is not a smaller source of uncertainty here than the
 sample size is. Section 5.3 of the report measures both.
 
-What is not in doubt is the gap at the top of this page. It is not the 97.68% that a window-level
-framing suggests.
+What is not in doubt is the gap at the top of this page: tested on people it has never seen, no
+sensor arm comes anywhere near the 97.68% that a window-level split suggests.
 
 ## Words used here
 
+**Recording and clinical**
+
 | Term | What it means in this repository |
 |---|---|
-| Window | One ten-second slice of a walk, each starting five seconds after the last, so neighbours share half their readings. 1,724 of them, about 36 per person. |
-| Feature | One number summarising a window or a whole walk, such as average stride time. 117 are computed from the sensors and 115 are used. The two left out are the step counts, which mostly record how long someone was recorded for rather than how they walk. |
-| Arm | One complete run: a chosen set of inputs, a split and a model. Every table above is one row per arm. |
-| Classifier | The program that learns the rule separating the two groups. Logistic regression throughout here, which fits one weight per feature. |
-| Split | The rule deciding which recordings train the model and which test it. The subject of this whole repository. |
-| Fold | One train-and-test round. "Leave one participant out" means 48 folds, each testing a different person. |
-| Floor | What you score by ignoring the data and always guessing the larger group. 50% when the test set is balanced. |
-| 95% interval | The range the true accuracy plausibly sits in, given how many cases were scored. Narrow when thousands were scored, wide when 48 were. |
-| Permutation p-value | Scramble the labels 20,000 times and count how often the scrambled version matches or beats the real result. p = 0.022 means about 2% of the time, so the result is unlikely but not rare. |
-| AUROC | How well the model ranks people by risk, from 0.5 (no better than a coin) to 1.0 (perfect). It judges the ordering, not where the cut between the two groups is drawn. |
-| On the data it was derived from | Measured on the same recordings the rule was built from, so it is a ceiling and not a result. |
+| Plantar pressure | Pressure under the sole of the foot, measured here by sixteen sensors built into a pair of shoe insoles. |
+| Gait | The way a person walks: the timing of their steps and the forces under their feet. |
+| Stance and swing | The two phases of each step. Stance is the time a foot spends on the ground, swing the time it spends in the air. |
+| Double support | The moments when both feet are on the ground at once. |
 | Berg Balance Scale | A fourteen-task balance assessment scored out of 56. Scores under 40 define the high-risk group here. |
 | Timed Up and Go | Stand from a chair, walk three metres, turn, return, sit. Scored in seconds. |
-| Conv-LSTM | A type of neural network, considerably larger than the classifier used here. The paper that published this dataset used one. |
+| Window | One ten-second slice of a walk, each starting five seconds after the last, so neighbours share half their readings. 1,724 of them, about 36 per person. |
+| Feature | One number summarising a window or a whole walk, such as average stride time. 117 are computed from the sensors and 115 are used. The two left out are the step counts, which mostly record how long someone was recorded for rather than how they walk. |
+
+**Modelling**
+
+| Term | What it means in this repository |
+|---|---|
+| Classifier | The program that learns the rule separating the two groups. Logistic regression throughout here, which fits one weight per feature. |
+| Random forest | A more flexible model built from many decision trees. Run beside the classifier on every arm as a comparison. |
+| Training and testing | A model learns from training examples and is then scored on test examples it has not seen. Only the test score counts. |
+| Split | The rule deciding which recordings train the model and which test it. The subject of this whole repository. |
+| Fold | One train-and-test round. "Leave one participant out" means 48 folds, each testing a different person. |
+| Leakage | Information about the test examples reaching the model during training. It inflates the score and raises no error. |
+| Arm | One complete run: a chosen set of inputs, a split and a model. Every table above is one row per arm. |
+| Primary arm | The arm named before any model was run: the 37 gait-timing features, logistic regression, leave one participant out. |
+| Cohort | A group recorded together. Here, the 2020 and 2021 recording campaigns. |
+
+**Reading the results**
+
+| Term | What it means in this repository |
+|---|---|
+| Floor | What you score by ignoring the data and always guessing the larger group. 50% when the test set is balanced. |
+| Sensitivity and specificity | Of the truly high-risk people, the share the model caught; of the truly low-risk, the share it correctly cleared. |
+| AUROC | How well the model ranks people by risk, from 0.5 (no better than a coin) to 1.0 (perfect). It judges the ordering, not where the cut between the two groups is drawn. |
+| 95% interval | The range the true accuracy plausibly sits in, given how many cases were scored. Narrow when thousands were scored, wide when 48 were. |
+| Permutation p-value | Scramble the labels 20,000 times and count how often the scrambled version matches or beats the real result. p = 0.022 means about 2% of the time, so the result is unlikely but not rare. |
+| On the data it was derived from | Measured on the same recordings the rule was built from, so it is a ceiling and not a result. |
 | n=48 | Forty-eight participants, which is small. Every interval on a 48-participant result here is 23 to 30 points wide, and the 22-participant cohort arms are over 40. The two window-level intervals are narrow only because they count 1,724 windows from the same 48 people. |
+| Conv-LSTM | A type of neural network, considerably larger than the classifier used here. The paper that published this dataset used one. |
 
 ## Layout
 
@@ -210,6 +239,7 @@ src/calibration.py the stance-threshold sweep, its sensitivity, the step-detecto
 src/check_numbers.py checks every number in this README and the report against results.json
 figures/           the four figures, each in a light and a dark version
 report/REPORT.md   the full write-up: method, reasoning, every result, what it does not show
+docs/              a learner's guide: the ideas behind the project, explained from scratch
 data/              the converted dataset, the cached feature matrices, the licence notice
 results/           results.json, every arm
 ```
