@@ -90,4 +90,4 @@ There is a tempting alternative: cut each walk into ten-second **windows**, each
 
 ---
 
-Previous: [1. The question](01-the-question.md) · [Guide contents](README.md) · Next: [3. Testing a model honestly](03-testing-a-model-honestly.md)
+Previous: [1. The question](01-the-question.md) · [Guide contents](GUIDE.md) · Next: [3. Testing a model honestly](03-testing-a-model-honestly.md)

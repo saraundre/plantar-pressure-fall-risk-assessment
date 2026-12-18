@@ -79,4 +79,4 @@ The natural next step is a larger study: several hundred participants, recorded 
 
 ---
 
-Previous: [3. Testing a model honestly](03-testing-a-model-honestly.md) · [Guide contents](README.md)
+Previous: [3. Testing a model honestly](03-testing-a-model-honestly.md) · [Guide contents](GUIDE.md)

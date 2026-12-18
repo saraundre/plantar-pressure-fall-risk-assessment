@@ -13,7 +13,7 @@ kept on one side of the split.
 ## Overview
 
 This section summarises the project without technical background. The sections after it give
-the method and full results, and a [learner's guide](docs/README.md) explains every concept from
+the method and full results, and a [learner's guide](docs/GUIDE.md) explains every concept from
 scratch.
 
 **Data.** Forty-eight older adults, 24 in a high fall-risk group and 24 not, each walked for two

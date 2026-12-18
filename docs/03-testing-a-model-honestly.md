@@ -104,4 +104,4 @@ Every other combination is reported too: ten feature sets, three splits and two 
 
 ---
 
-Previous: [2. From pressure to features](02-from-pressure-to-features.md) · [Guide contents](README.md) · Next: [4. Reading the numbers](04-reading-the-numbers.md)
+Previous: [2. From pressure to features](02-from-pressure-to-features.md) · [Guide contents](GUIDE.md) · Next: [4. Reading the numbers](04-reading-the-numbers.md)
