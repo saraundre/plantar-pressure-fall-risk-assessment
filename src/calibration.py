@@ -58,7 +58,7 @@ that the acceptance test is discriminating rather than permissive, which is
 the point of printing the failures alongside the pass.
 
 Run it with `python src/calibration.py`. It writes `results/calibration.json`,
-which `report/REPORT.md` section 5.3 quotes. It fits models in the sensitivity
+which `docs/REPORT.md` section 5.3 quotes. It fits models in the sensitivity
 block but writes nothing to `results/results.json` and changes no cached
 feature matrix.
 """

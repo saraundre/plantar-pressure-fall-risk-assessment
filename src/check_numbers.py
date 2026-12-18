@@ -2,7 +2,7 @@
 
 WHY THIS EXISTS
 ---------------
-`README.md` and `report/REPORT.md` quote accuracies, intervals, AUROCs, counts
+`README.md` and the report and guide in `docs/` quote accuracies, intervals, AUROCs, counts
 and p-values in running text. Prose drifts: a number gets edited, an experiment
 gets re-run, and the sentence keeps the old value while looking exactly as
 authoritative as it did before. Nothing in a normal test suite catches that,
@@ -50,6 +50,7 @@ only guard against it is that the tables are generated rather than typed.
 
 from __future__ import annotations
 
+import glob
 import json
 import os
 import re
@@ -57,7 +58,26 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
-DOCS = (os.path.join(ROOT, "README.md"), os.path.join(ROOT, "report", "REPORT.md"))
+# The learner's guide in docs/ quotes the same results, so it is checked too.
+#
+# This list is built to FAIL CLOSED. The README and the report are named outright, so a missing
+# one raises FileNotFoundError rather than quietly shrinking the check. The guide is found by
+# glob, which needs two guards: glob.escape, because a repository checked out under a path
+# containing [ or ] makes an unescaped pattern match nothing, and an emptiness check, because a
+# glob that finds nothing would otherwise report "0 unaccounted for" over the files it did not
+# read. A checker that passes by not looking is worse than no checker.
+README = os.path.join(ROOT, "README.md")
+REPORT = os.path.join(ROOT, "docs", "REPORT.md")
+_guide = sorted(
+    g for g in glob.glob(os.path.join(glob.escape(os.path.join(ROOT, "docs")), "*.md"))
+    if os.path.abspath(g) != os.path.abspath(REPORT)
+)
+if not _guide:
+    raise SystemExit(
+        "check_numbers: no guide chapters found under docs/. Refusing to report a pass over "
+        "files that were never read."
+    )
+DOCS = (README, REPORT) + tuple(_guide)
 
 # Numbers that are correctly not in results.json, each with the reason it is
 # here. A reader who doubts one can check it against the source named.
@@ -93,7 +113,7 @@ ALLOWED = {
     "117": "features computed", "115": "features modelled", "37": "gait features",
     "6": "cop features",
     "1": "the TUGT feature",
-    "4": "feature groups",
+    "4": "feature groups, and the top score of one Berg item (docs/01)",
     # The window arm's geometry, from src/features.py.
     "1,724": "windows",
     "36": "windows per participant rounded, and the Hollman swing percentage",
@@ -116,7 +136,8 @@ ALLOWED = {
     # Quoted from the upstream paper's abstract, which is all that was readable.
     "95.57": "the Conv-LSTM figure in the upstream abstract",
     # Method constants, from the code.
-    "1.0": "the fixed regularisation strength C", "0": "the seed",
+    "1.0": "the fixed regularisation strength C",
+    "0": "the seed, and the lowest score of one Berg item (docs/01)",
     "20,000": "permutation shuffles", "256": "Welch segment length",
     "12.8": "that segment in seconds", "64": "pressure features, and the minimum PSD block in samples",
     "3.2": "that block in seconds", "0.3": "the frequency it resolves to",
@@ -151,6 +172,12 @@ NUM = re.compile(r"(?<![\w.])(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)(?![\w])")
 STRUCTURAL = (
     re.compile(r"^#{1,6}\s+\d+(?:\.\d+)*"),          # "### 5.3 Where the ..."
     re.compile(r"\bsections?\s+\d+(?:\.\d+)*", re.I),  # "section 5.3", "sections 6 and 7"
+    # Each of these three blanks text before the scan, so each is written to blank as little as
+    # possible. The earlier versions were looser and hid real numbers: "chapter 99.12" vanished
+    # whole, a link title or a malformed link swallowed whatever followed "](", and a "[2. "
+    # pattern fired on any bracketed aside.
+    re.compile(r"\bchapters?\s+\d+\b(?!\.\d)", re.I),   # "chapter 3", but not "chapter 99.12"
+    re.compile(r"\]\([^)\s]*\)"),                      # a link target, "(02-from-....md)", no spaces
     re.compile(r"\b\d{4}-\d{2}-\d{2}\b"),             # 2020-08-10
     re.compile(r"\bdoi:\S+"),                          # doi:10.1109/...
     re.compile(r"\bBIBM\d+\.\d+\.\d+"),
