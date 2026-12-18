@@ -135,7 +135,7 @@ follows is a choice made against them.
 | Split | One 80/20 draw | Five splits side by side, exact intervals on each |
 
 **The sampling rate.** Assume 50 Hz on 20 Hz data and every frequency is reported at 2.5
-times its true value. The real stepping cadence of 0.86 Hz comes out as 2.15 Hz. That is still a number that
+times its true value. The real stride rate of 0.86 Hz, one full cycle of one foot, comes out as 2.15 Hz. That is still a number that
 looks like a frequency, in a column labelled `dominant_freq`, and nothing downstream complains.
 `src/dataset.py` measures the rate from the timestamps instead of accepting one.
 
@@ -356,8 +356,8 @@ table is that 22 test participants cannot tell any of these arms apart from the 
 
 Two details are worth more than the accuracies. The gait arm's sensitivity is 46.2%, so on an
 unseen cohort it calls more than half the high-risk group low risk, which is the failure
-direction that matters for a screening tool. And its AUROC of 0.701 is its highest on any split
-in this report, higher than its own accuracy implies. That combination says the ranking
+direction that matters for a screening tool. And its AUROC of 0.701 is higher than its own
+accuracy implies, close to the 0.707 the same arm reaches leaving one participant out. That combination says the ranking
 transfers across cohorts better than the decision threshold does: a cut fitted on one group of
 26 people sits in the wrong place for the next 22. That is a familiar and practical problem, and
 at this sample size it is not one this dataset can fix.
@@ -525,8 +525,8 @@ lengths, come from `src/dataset.py`'s audit.
 
 That last sentence is a claim about this document, so there is a script that checks it.
 `src/check_numbers.py` renders every value in both JSON files the way the prose writes numbers,
-scans this report, the README and the guide in `docs/` for number-shaped tokens, and reports any it cannot account
-for. Numbers that correctly do not come from `results.json`, such as the published gait figures
+scans this report, the README and the guide in `docs/` for number-shaped tokens, and reports
+any it cannot account for. Numbers that correctly do not come from `results.json`, such as the published gait figures
 in section 5.3 and the counts describing the raw files, sit in an allow-list in that script with
 the reason for each one written beside it. It checks that a quoted number exists in the results,
 not that it is the right number for its sentence, which is still a reading job.

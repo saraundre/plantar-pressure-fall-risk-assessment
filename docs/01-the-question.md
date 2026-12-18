@@ -79,4 +79,4 @@ The TUG time is different. It is a separate test, its values for the two groups 
 
 ---
 
-[Guide contents](GUIDE.md) · Next: [2. From pressure to features](02-from-pressure-to-features.md)
+[Guide contents](GUIDE.md) | Next: [2. From pressure to features](02-from-pressure-to-features.md)

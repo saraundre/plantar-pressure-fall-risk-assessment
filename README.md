@@ -125,8 +125,9 @@ On identical folds, the single Timed Up and Go time scores **83.33%** (40/48), a
 for all 115 features from sixteen pressure sensors and 66.67% for the gait-timing group. It also
 leads under the harder splits: 79.17% holding out whole days and 72.73% on the 2021 cohort. The
 intervals overlap ([69.8, 92.5] against [60.4, 86.4]), so this is a consistent ordering across
-three splits, not a proven separation. It does rule out, on this dataset, the claim that the
-insole adds information the stopwatch does not.
+three splits, not a proven separation. On these folds the insole features do not reach the
+stopwatch's accuracy. Whether they add anything on top of it is untested here: no arm in the
+grid fits the two together.
 
 ## Conclusions
 
@@ -137,7 +138,7 @@ measurement outperforms both on all three participant-level splits.
 
 Two factors bound these results. With 48 participants, intervals are over twenty points wide, so
 the dataset cannot rank two feature sets that differ by eight. The single hand-set constant in
-the feature pipeline moves the primary arm across a nineteen-point range, most of that interval,
+the feature pipeline moves the primary arm across 18.75 points, most of that interval,
 so preprocessing contributes uncertainty comparable to sample size. Section 5.3 of the report
 measures both.
 
@@ -149,8 +150,8 @@ approaches the 97.68% that a window-level split produces.
 - **Falls are not predicted.** The Berg Balance Scale measures current balance, and the dataset
   holds no follow-up.
 - **The published Conv-LSTM result is not assessed.** Its method section was not accessible.
-- **Sample size is small.** Intervals on the 48-participant arms are 23 to 30 points wide and the
-  22-participant ones are over 40. Answering the question properly would need several hundred
+- **Sample size is small.** Leaving aside the circular Berg arm, intervals on the 48-participant arms
+  are 22 to 30 points wide and the 22-participant ones 39 to 44. Answering the question properly would need several hundred
   participants.
 - **Generalisation to a new cohort is not shown.** Trained on 2020 and tested on 2021, the widest
   sensor arm beats the majority rule by one person out of 22, on an interval that contains it.
@@ -249,5 +250,5 @@ Code here is MIT. The contents of `data/` are not; see [LICENSE](LICENSE).
 | 95% interval | The range the true accuracy plausibly lies in, given how many cases were scored. Narrow for thousands of cases, wide for 48. |
 | Permutation p-value | The share of 20,000 label shuffles that match or beat the real result. p = 0.022 means about 2%. |
 | On the data it was derived from | Measured on the same recordings the rule was built from, so an upper bound, not a result. |
-| n=48 | Forty-eight participants. Every interval on a 48-participant result here is 23 to 30 points wide, and the 22-participant cohort arms are over 40. The window-level intervals are narrow only because they count 1,724 windows from the same 48 people. |
+| n=48 | Forty-eight participants. Leaving aside the circular Berg arm, every interval on a 48-participant result here is 22 to 30 points wide, and the 22-participant cohort arms are 39 to 44. The window-level intervals are narrow only because they count 1,724 windows from the same 48 people. |
 | Conv-LSTM | A type of neural network, considerably larger than the classifier used here, used by the paper that published this dataset. |

@@ -17,7 +17,7 @@ Accuracy treats both kinds of mistake as equal. For a screening tool they are no
 | **Sensitivity** | Of the people who really are high risk, what share did the model catch? |
 | **Specificity** | Of the people who really are low risk, what share did the model correctly clear? |
 
-A screening tool that misses high-risk people, low sensitivity, fails in the direction that matters most, because those are the people who needed help. Section 6.1 of the report gives both measures for every feature set under leave one participant out.
+A screening tool that misses high-risk people, low sensitivity, fails in the direction that matters most, because those are the people who needed help. Section 6.1 of the report gives both measures for the feature sets it lists, and `results/results.json` holds the full grid.
 
 ## 4.3 AUROC
 
@@ -28,13 +28,13 @@ Logistic regression produces a risk score, and a cut-off turns that score into "
 | 0.5 | No better than a coin |
 | 1.0 | Every high-risk person ranked above every low-risk person |
 
-The two measures can disagree usefully. On the 2021 cohort, the gait model's AUROC is 0.701, its highest on any split, while its accuracy sits on the floor. That pattern says the model still *ranks* new people reasonably, but its cut-off, learned on 26 people from 2020, sits in the wrong place for the next 22.
+The two measures can disagree usefully. On the 2021 cohort, the gait model's AUROC is 0.701, close to the 0.707 it reaches leaving one participant out, while its accuracy sits on the floor. That pattern says the model still *ranks* new people reasonably, but its cut-off, learned on 26 people from 2020, sits in the wrong place for the next 22.
 
 ## 4.4 Confidence intervals
 
-An accuracy measured on 48 people is an estimate. Test a different 48 people from the same population and it would come out somewhat different. A **95% confidence interval** gives the range in which the true accuracy plausibly lies.
+An accuracy measured on 48 people is an estimate. Test a different 48 people from the same population and it would come out somewhat different. A **95% confidence interval** comes from a procedure that brackets the true accuracy in 95 of every 100 studies run this way. A wide interval means this study could not pin the accuracy down.
 
-Because every accuracy here is a count of correct answers out of a total, the project uses the **Clopper-Pearson** exact binomial interval, which is built directly from that count. It is preferred to the popular bootstrap, which breaks down at the extremes: resample 48 correct out of 48 and every resample is still 48 out of 48, giving an interval of zero width exactly where certainty is lowest.
+Because every accuracy here is a count of correct answers out of a total, the project uses the **Clopper-Pearson** exact binomial interval, which is built directly from that count. It is preferred to the popular bootstrap, which breaks down at the extremes: resample 48 correct out of 48 and every resample is still 48 out of 48, giving an interval of zero width, when a single unobserved failure would have moved the estimate.
 
 The width of an interval depends on how many cases were scored:
 
@@ -70,7 +70,7 @@ Put together, the results of this repository say four things clearly.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/feature_sets_dark.png">
-  <img alt="Accuracy of each input group under leave one participant out" src="../figures/feature_sets_light.png">
+  <img alt="Accuracy of each input group under leave one participant out. The single Timed Up and Go time is highest at 83.33%, all 115 sensor features reach 75.00%, the gait-timing group 66.67%, and the spectral group falls below the 50% floor." src="../figures/feature_sets_light.png">
 </picture>
 
 **4. Preprocessing is part of the result.** The one hand-set constant, the stance threshold, moves the primary arm between 47.92% and 66.67% across its sweep. At 48 participants, a preprocessing choice can matter as much as the choice of features.
@@ -79,4 +79,4 @@ The natural next step is a larger study: several hundred participants, recorded 
 
 ---
 
-Previous: [3. Testing a model honestly](03-testing-a-model-honestly.md) · [Guide contents](GUIDE.md)
+Previous: [3. Testing a model honestly](03-testing-a-model-honestly.md) | [Guide contents](GUIDE.md)

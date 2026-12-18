@@ -59,8 +59,25 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
 # The learner's guide in docs/ quotes the same results, so it is checked too.
-DOCS = (os.path.join(ROOT, "README.md"),) + tuple(
-    sorted(glob.glob(os.path.join(ROOT, "docs", "*.md"))))
+#
+# This list is built to FAIL CLOSED. The README and the report are named outright, so a missing
+# one raises FileNotFoundError rather than quietly shrinking the check. The guide is found by
+# glob, which needs two guards: glob.escape, because a repository checked out under a path
+# containing [ or ] makes an unescaped pattern match nothing, and an emptiness check, because a
+# glob that finds nothing would otherwise report "0 unaccounted for" over the files it did not
+# read. A checker that passes by not looking is worse than no checker.
+README = os.path.join(ROOT, "README.md")
+REPORT = os.path.join(ROOT, "docs", "REPORT.md")
+_guide = sorted(
+    g for g in glob.glob(os.path.join(glob.escape(os.path.join(ROOT, "docs")), "*.md"))
+    if os.path.abspath(g) != os.path.abspath(REPORT)
+)
+if not _guide:
+    raise SystemExit(
+        "check_numbers: no guide chapters found under docs/. Refusing to report a pass over "
+        "files that were never read."
+    )
+DOCS = (README, REPORT) + tuple(_guide)
 
 # Numbers that are correctly not in results.json, each with the reason it is
 # here. A reader who doubts one can check it against the source named.
@@ -155,9 +172,12 @@ NUM = re.compile(r"(?<![\w.])(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)(?![\w])")
 STRUCTURAL = (
     re.compile(r"^#{1,6}\s+\d+(?:\.\d+)*"),          # "### 5.3 Where the ..."
     re.compile(r"\bsections?\s+\d+(?:\.\d+)*", re.I),  # "section 5.3", "sections 6 and 7"
-    re.compile(r"\bchapters?\s+\d+", re.I),            # "chapter 3" in docs/
-    re.compile(r"\]\([^)]*\)"),                        # a link target, "(02-from-....md)"
-    re.compile(r"\[\d+\.\s"),                          # a link label, "[2. From pressure ...]"
+    # Each of these three blanks text before the scan, so each is written to blank as little as
+    # possible. The earlier versions were looser and hid real numbers: "chapter 99.12" vanished
+    # whole, a link title or a malformed link swallowed whatever followed "](", and a "[2. "
+    # pattern fired on any bracketed aside.
+    re.compile(r"\bchapters?\s+\d+\b(?!\.\d)", re.I),   # "chapter 3", but not "chapter 99.12"
+    re.compile(r"\]\([^)\s]*\)"),                      # a link target, "(02-from-....md)", no spaces
     re.compile(r"\b\d{4}-\d{2}-\d{2}\b"),             # 2020-08-10
     re.compile(r"\bdoi:\S+"),                          # doi:10.1109/...
     re.compile(r"\bBIBM\d+\.\d+\.\d+"),

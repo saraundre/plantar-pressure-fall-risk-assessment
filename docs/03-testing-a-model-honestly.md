@@ -9,7 +9,7 @@ A **model** here is a rule, learned from examples, that takes a row of features 
 1. **Training.** The model is shown examples whose labels are known and adjusts itself to get them right.
 2. **Testing.** It is then given examples it has not seen and scored on how many it gets right.
 
-Only the second number matters. A model that has memorised its training examples can score perfectly on them and still fail on anyone new, in the same way a student who memorised last year's exam answers can ace that exact paper without understanding the subject. The test exists to measure **generalisation**: how well the model does on the people it will actually meet.
+Only the second number matters. A model that has memorised its training examples can score perfectly on them and still fail on anyone new, in the same way someone who has memorised one route through a town can still get lost in the next street. The test exists to measure **generalisation**: how well the model does on the people it will actually meet.
 
 The model used throughout is **logistic regression**, which learns one weight per feature and adds them up to produce a risk score. It is simple, it copes reasonably well when there are many features and few people, and its weights can be read. A **random forest**, a more flexible model built from many decision trees, is run beside it so the results can be compared.
 
@@ -42,7 +42,7 @@ One more rule applies inside every fold: anything learned from the data, such as
 
 **Leakage** is any route by which information about the test examples reaches the model during training. It makes results look better than they are, and it produces no warning. The model trains normally, the accuracy is high, every diagnostic looks healthy.
 
-The most common form with sensor data comes from **windows** (section 2.6 of chapter 2). Cut each walk into ten-second windows and every person yields about 36 of them. Neighbouring windows overlap by half and come from one continuous walk, so they look very alike.
+The most common form with sensor data comes from **windows** (section 2.6 of chapter 2). Cut each walk into ten-second windows and a person yields about 36 of them on average, fewer from a short recording and more from a long one. Neighbouring windows overlap by half and come from one continuous walk, so they look very alike.
 
 Now shuffle all 1,724 windows and split them at random, 80% for training and 20% for testing:
 
@@ -72,7 +72,7 @@ This is why the project works with one row per person (chapter 2). When the unit
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/protocol_comparison_dark.png">
-  <img alt="Accuracy under the five splits of the same data" src="../figures/protocol_comparison_light.png">
+  <img alt="Accuracy under five splits of the same data. Scored per ten-second window: 97.7% with windows shuffled, 63.9% with each person kept whole. Scored per participant: 75.0% leaving one person out, 62.5% leaving one recording day out, 63.6% training on the 2020 cohort and testing on the 2021 one, against a 59.1% floor there." src="../figures/protocol_comparison_light.png">
 </picture>
 
 ## 3.5 Hidden shortcuts in this dataset
@@ -104,4 +104,4 @@ Every other combination is reported too: ten feature sets, three splits and two 
 
 ---
 
-Previous: [2. From pressure to features](02-from-pressure-to-features.md) · [Guide contents](GUIDE.md) · Next: [4. Reading the numbers](04-reading-the-numbers.md)
+Previous: [2. From pressure to features](02-from-pressure-to-features.md) | [Guide contents](GUIDE.md) | Next: [4. Reading the numbers](04-reading-the-numbers.md)

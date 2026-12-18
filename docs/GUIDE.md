@@ -17,7 +17,7 @@ The [README](../README.md) gives the results. The [full report](REPORT.md) gives
 
 [REPORT.md](REPORT.md) is the complete write-up: the dataset and what it leaves undocumented, the method and the reasoning behind each choice, every result split by split, and what the project does and does not establish.
 
-Every number quoted in this guide is checked by `src/check_numbers.py` against the result files, the same way as the README and the report.
+Every number quoted in this guide is checked by `src/check_numbers.py` against the result files, the same way as the README and the report. The check confirms that a number exists in the results, not that it is the right number for the sentence it sits in, and it does not read inside fenced diagrams.
 
 ## The project in one picture
 

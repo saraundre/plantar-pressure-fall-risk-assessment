@@ -25,7 +25,7 @@ Two practical details from the real data shape everything that follows:
 
 The **sampling rate** is how many readings are taken per second. Any feature that involves time, such as stride duration or step frequency, depends on it. The dataset does not state its rate anywhere, so `src/dataset.py` measures it from the timestamps: 20 Hz.
 
-Getting this wrong produces no error message. Assume 50 Hz on 20 Hz data and every frequency comes out 2.5 times too high: a real stepping rhythm of 0.86 Hz is reported as 2.15 Hz, a number that still looks entirely reasonable. Measuring the rate removes that silent failure.
+Getting this wrong produces no error message. Assume 50 Hz on 20 Hz data and every frequency comes out 2.5 times too high: a real stride rate of 0.86 Hz, one full cycle of one foot, is reported as 2.15 Hz, a number that still looks entirely reasonable. Measuring the rate removes that silent failure.
 
 ## 2.3 The gait cycle
 
@@ -65,7 +65,7 @@ That fraction is the one hand-set constant in the whole feature pipeline, `STANC
 2. Eleven candidate fractions were tried, and for each one the resulting duty factor and double support were compared against those reference ranges.
 3. **Only one value, 0.10, satisfies both.** That is the value used.
 
-The fall-risk labels play no part in that choice. Choosing the threshold that gave the best accuracy would have quietly fitted the answer through a preprocessing step, and it is a different value: the accuracy of the 115-feature set peaks at 0.125, not at 0.10. Section 5.3 of the [report](REPORT.md) prints the full sweep so a reader can check this.
+The fall-risk labels play no part in that choice. Choosing the threshold that gave the best accuracy would have quietly fitted the answer through a preprocessing step, and it is a different value: the gait arm ties for its best at 0.10 and 0.15, and the accuracy of the 115-feature set peaks at 0.125, not at 0.10. Section 5.3 of the [report](REPORT.md) prints the full sweep so a reader can check this.
 
 ## 2.5 Four groups of features
 
@@ -90,4 +90,4 @@ There is a tempting alternative: cut each walk into ten-second **windows**, each
 
 ---
 
-Previous: [1. The question](01-the-question.md) · [Guide contents](GUIDE.md) · Next: [3. Testing a model honestly](03-testing-a-model-honestly.md)
+Previous: [1. The question](01-the-question.md) | [Guide contents](GUIDE.md) | Next: [3. Testing a model honestly](03-testing-a-model-honestly.md)
