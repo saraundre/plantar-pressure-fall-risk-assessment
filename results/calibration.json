@@ -1,0 +1,329 @@
+{
+  "stance_threshold_in_use": 0.1,
+  "reference_duty_factor_range": [
+    0.62,
+    0.64
+  ],
+  "reference_double_support_range": [
+    0.24,
+    0.28
+  ],
+  "reference_sources": [
+    "Hollman JH, McDade EM, Petersen RC. Normative spatiotemporal gait parameters in older adults. Gait Posture 2011;34(1):111-118. doi:10.1016/j.gaitpost.2011.03.024. Stance 63.9% (95% CI 63.6-64.2), double support 27.9% (95% CI 27.3-28.5), n=294 aged 70+.",
+    "Rancho Los Amigos National Rehabilitation Center norms, as quoted by Hollman et al.: stance 62%, double support 24%, from a faster-walking sample (136 cm/s against 110 cm/s).",
+    "Murray et al., healthy older men, as quoted by Hollman et al.: stance 63%, swing 37%."
+  ],
+  "sweep": [
+    {
+      "threshold": 0.02,
+      "duty_factor": 0.7893094633912608,
+      "duty_factor_n_feet": 96,
+      "double_support_fraction": 0.5786255091943174,
+      "double_support_n_participants": 48,
+      "stride_time_mean": 1.1262365419038116,
+      "n_steps_mean": 164.05208333333334,
+      "duty_in_reference_range": false,
+      "double_support_in_reference_range": false
+    },
+    {
+      "threshold": 0.05,
+      "duty_factor": 0.6817765651678872,
+      "duty_factor_n_feet": 96,
+      "double_support_fraction": 0.3637027978484253,
+      "double_support_n_participants": 48,
+      "stride_time_mean": 1.1134518221915117,
+      "n_steps_mean": 168.1875,
+      "duty_in_reference_range": false,
+      "double_support_in_reference_range": false
+    },
+    {
+      "threshold": 0.075,
+      "duty_factor": 0.646726108337326,
+      "duty_factor_n_feet": 96,
+      "double_support_fraction": 0.2936072001692714,
+      "double_support_n_participants": 48,
+      "stride_time_mean": 1.1445133019668712,
+      "n_steps_mean": 162.73958333333334,
+      "duty_in_reference_range": false,
+      "double_support_in_reference_range": false
+    },
+    {
+      "threshold": 0.1,
+      "duty_factor": 0.6297029404105923,
+      "duty_factor_n_feet": 96,
+      "double_support_fraction": 0.25957934512136355,
+      "double_support_n_participants": 48,
+      "stride_time_mean": 1.1616104698649135,
+      "n_steps_mean": 159.38541666666666,
+      "duty_in_reference_range": true,
+      "double_support_in_reference_range": true
+    },
+    {
+      "threshold": 0.125,
+      "duty_factor": 0.6186733195053645,
+      "duty_factor_n_feet": 96,
+      "double_support_fraction": 0.23761703772518294,
+      "double_support_n_participants": 48,
+      "stride_time_mean": 1.1704890998653215,
+      "n_steps_mean": 157.8125,
+      "duty_in_reference_range": false,
+      "double_support_in_reference_range": false
+    },
+    {
+      "threshold": 0.15,
+      "duty_factor": 0.6106123432810254,
+      "duty_factor_n_feet": 96,
+      "double_support_fraction": 0.22170935423589924,
+      "double_support_n_participants": 48,
+      "stride_time_mean": 1.1738371418314129,
+      "n_steps_mean": 157.25,
+      "duty_in_reference_range": false,
+      "double_support_in_reference_range": false
+    },
+    {
+      "threshold": 0.2,
+      "duty_factor": 0.5964249508368592,
+      "duty_factor_n_feet": 96,
+      "double_support_fraction": 0.19354395696245316,
+      "double_support_n_participants": 48,
+      "stride_time_mean": 1.17386265304966,
+      "n_steps_mean": 157.19791666666666,
+      "duty_in_reference_range": false,
+      "double_support_in_reference_range": false
+    },
+    {
+      "threshold": 0.25,
+      "duty_factor": 0.5829512096785975,
+      "duty_factor_n_feet": 96,
+      "double_support_fraction": 0.16682643182323087,
+      "double_support_n_participants": 48,
+      "stride_time_mean": 1.1723199611175408,
+      "n_steps_mean": 157.33333333333334,
+      "duty_in_reference_range": false,
+      "double_support_in_reference_range": false
+    },
+    {
+      "threshold": 0.3,
+      "duty_factor": 0.5686043467376426,
+      "duty_factor_n_feet": 96,
+      "double_support_fraction": 0.1385118492001592,
+      "double_support_n_participants": 48,
+      "stride_time_mean": 1.1719454586933837,
+      "n_steps_mean": 157.375,
+      "duty_in_reference_range": false,
+      "double_support_in_reference_range": false
+    },
+    {
+      "threshold": 0.4,
+      "duty_factor": 0.5386244379939843,
+      "duty_factor_n_feet": 96,
+      "double_support_fraction": 0.08341797125795603,
+      "double_support_n_participants": 48,
+      "stride_time_mean": 1.1697522606071524,
+      "n_steps_mean": 157.64583333333334,
+      "duty_in_reference_range": false,
+      "double_support_in_reference_range": false
+    },
+    {
+      "threshold": 0.5,
+      "duty_factor": 0.5061845563833333,
+      "duty_factor_n_feet": 96,
+      "double_support_fraction": 0.038011908933913756,
+      "double_support_n_participants": 48,
+      "stride_time_mean": 1.1610675102149053,
+      "n_steps_mean": 159.17708333333334,
+      "duty_in_reference_range": false,
+      "double_support_in_reference_range": false
+    }
+  ],
+  "step_detector_cross_check": {
+    "subject_index": 0,
+    "stance_threshold": 0.1,
+    "stride_time_mean_seconds": 1.2356687898089171,
+    "implied_stride_frequency_hz": 0.8092783505154639,
+    "welch_dominant_frequency_hz": 0.859375,
+    "welch_bin_width_hz": 0.078125,
+    "absolute_difference_hz": 0.05009664948453607,
+    "absolute_difference_in_bins": 0.6412371134020617,
+    "relative_difference_percent": 5.8294283036551064
+  },
+  "headline_sensitivity": [
+    {
+      "threshold": 0.02,
+      "gait": {
+        "n_features": 37,
+        "correct": 23,
+        "n": 48,
+        "accuracy": 0.4791666666666667
+      },
+      "all_sensor": {
+        "n_features": 115,
+        "correct": 23,
+        "n": 48,
+        "accuracy": 0.4791666666666667
+      }
+    },
+    {
+      "threshold": 0.05,
+      "gait": {
+        "n_features": 37,
+        "correct": 25,
+        "n": 48,
+        "accuracy": 0.5208333333333334
+      },
+      "all_sensor": {
+        "n_features": 115,
+        "correct": 32,
+        "n": 48,
+        "accuracy": 0.6666666666666666
+      }
+    },
+    {
+      "threshold": 0.075,
+      "gait": {
+        "n_features": 37,
+        "correct": 31,
+        "n": 48,
+        "accuracy": 0.6458333333333334
+      },
+      "all_sensor": {
+        "n_features": 115,
+        "correct": 33,
+        "n": 48,
+        "accuracy": 0.6875
+      }
+    },
+    {
+      "threshold": 0.1,
+      "gait": {
+        "n_features": 37,
+        "correct": 32,
+        "n": 48,
+        "accuracy": 0.6666666666666666
+      },
+      "all_sensor": {
+        "n_features": 115,
+        "correct": 36,
+        "n": 48,
+        "accuracy": 0.75
+      }
+    },
+    {
+      "threshold": 0.125,
+      "gait": {
+        "n_features": 37,
+        "correct": 31,
+        "n": 48,
+        "accuracy": 0.6458333333333334
+      },
+      "all_sensor": {
+        "n_features": 115,
+        "correct": 37,
+        "n": 48,
+        "accuracy": 0.7708333333333334
+      }
+    },
+    {
+      "threshold": 0.15,
+      "gait": {
+        "n_features": 37,
+        "correct": 32,
+        "n": 48,
+        "accuracy": 0.6666666666666666
+      },
+      "all_sensor": {
+        "n_features": 115,
+        "correct": 32,
+        "n": 48,
+        "accuracy": 0.6666666666666666
+      }
+    },
+    {
+      "threshold": 0.2,
+      "gait": {
+        "n_features": 37,
+        "correct": 31,
+        "n": 48,
+        "accuracy": 0.6458333333333334
+      },
+      "all_sensor": {
+        "n_features": 115,
+        "correct": 35,
+        "n": 48,
+        "accuracy": 0.7291666666666666
+      }
+    },
+    {
+      "threshold": 0.25,
+      "gait": {
+        "n_features": 37,
+        "correct": 30,
+        "n": 48,
+        "accuracy": 0.625
+      },
+      "all_sensor": {
+        "n_features": 115,
+        "correct": 34,
+        "n": 48,
+        "accuracy": 0.7083333333333334
+      }
+    },
+    {
+      "threshold": 0.3,
+      "gait": {
+        "n_features": 37,
+        "correct": 30,
+        "n": 48,
+        "accuracy": 0.625
+      },
+      "all_sensor": {
+        "n_features": 115,
+        "correct": 33,
+        "n": 48,
+        "accuracy": 0.6875
+      }
+    },
+    {
+      "threshold": 0.4,
+      "gait": {
+        "n_features": 37,
+        "correct": 25,
+        "n": 48,
+        "accuracy": 0.5208333333333334
+      },
+      "all_sensor": {
+        "n_features": 115,
+        "correct": 33,
+        "n": 48,
+        "accuracy": 0.6875
+      }
+    },
+    {
+      "threshold": 0.5,
+      "gait": {
+        "n_features": 37,
+        "correct": 30,
+        "n": 48,
+        "accuracy": 0.625
+      },
+      "all_sensor": {
+        "n_features": 115,
+        "correct": 31,
+        "n": 48,
+        "accuracy": 0.6458333333333334
+      }
+    }
+  ],
+  "sensitivity_note": "Reported, not used to select. The threshold is fixed by the reference-range test, which never sees a label.",
+  "thresholds_passing_both_ranges": [
+    0.1
+  ],
+  "chosen_threshold_passes": true,
+  "sensitivity_span_primary": {
+    "min": 0.4791666666666667,
+    "max": 0.6666666666666666,
+    "span_points": 18.749999999999993,
+    "span_participants": 9
+  },
+  "runtime_seconds": 48.6
+}
