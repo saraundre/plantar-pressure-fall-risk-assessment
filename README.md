@@ -72,7 +72,7 @@ split clears its floor by one participant out of 22.
 
 The pre-declared primary arm uses the 37 gait-timing features only, with logistic regression and
 leave one participant out. It scores **66.67%** (32/48), interval [51.6, 79.6], permutation
-p = 0.022. It is reported in full in [report/REPORT.md](report/REPORT.md) section 6.
+p = 0.022. It is reported in full in the [full report](docs/REPORT.md) section 6.
 
 A random forest was run on every arm for comparison. It wins on one arm by a single participant
 and loses on the other four. The full grid of ten feature sets, three splits and two models is
@@ -169,8 +169,7 @@ src/figures.py        every figure, read from results.json so a caption cannot d
 src/calibration.py    the stance-threshold sweep, its sensitivity, the step-detector cross-check
 src/check_numbers.py  checks every number in the documentation against the results files
 figures/              the four figures, each in a light and a dark version
-report/REPORT.md      the full write-up: method, reasoning, every result, what it does not show
-docs/                 a learner's guide to the concepts behind the project
+docs/                 the full technical report and a learner's guide to the concepts behind it
 data/                 the converted dataset, the cached feature matrices, the licence notice
 results/              results.json, every arm
 ```

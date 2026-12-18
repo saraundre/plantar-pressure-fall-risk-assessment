@@ -2,7 +2,7 @@
 
 WHY THIS EXISTS
 ---------------
-`README.md`, `report/REPORT.md` and the guide in `docs/` quote accuracies, intervals, AUROCs, counts
+`README.md` and the report and guide in `docs/` quote accuracies, intervals, AUROCs, counts
 and p-values in running text. Prose drifts: a number gets edited, an experiment
 gets re-run, and the sentence keeps the old value while looking exactly as
 authoritative as it did before. Nothing in a normal test suite catches that,
@@ -59,7 +59,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
 # The learner's guide in docs/ quotes the same results, so it is checked too.
-DOCS = (os.path.join(ROOT, "README.md"), os.path.join(ROOT, "report", "REPORT.md")) + tuple(
+DOCS = (os.path.join(ROOT, "README.md"),) + tuple(
     sorted(glob.glob(os.path.join(ROOT, "docs", "*.md"))))
 
 # Numbers that are correctly not in results.json, each with the reason it is

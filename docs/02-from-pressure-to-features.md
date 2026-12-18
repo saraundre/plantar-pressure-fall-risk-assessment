@@ -65,7 +65,7 @@ That fraction is the one hand-set constant in the whole feature pipeline, `STANC
 2. Eleven candidate fractions were tried, and for each one the resulting duty factor and double support were compared against those reference ranges.
 3. **Only one value, 0.10, satisfies both.** That is the value used.
 
-The fall-risk labels play no part in that choice. Choosing the threshold that gave the best accuracy would have quietly fitted the answer through a preprocessing step, and it is a different value: the accuracy of the 115-feature set peaks at 0.125, not at 0.10. Section 5.3 of the [report](../report/REPORT.md) prints the full sweep so a reader can check this.
+The fall-risk labels play no part in that choice. Choosing the threshold that gave the best accuracy would have quietly fitted the answer through a preprocessing step, and it is a different value: the accuracy of the 115-feature set peaks at 0.125, not at 0.10. Section 5.3 of the [report](REPORT.md) prints the full sweep so a reader can check this.
 
 ## 2.5 Four groups of features
 

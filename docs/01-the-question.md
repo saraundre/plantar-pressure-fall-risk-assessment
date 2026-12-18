@@ -57,7 +57,7 @@ The data is PlantPre, a public dataset published with a 2022 paper on fall-risk 
 | Recording days | 9, across two campaigns in 2020 and 2021 |
 | Clinical table | Age, sex, body size, the Berg items and total, the TUG time, medical history |
 
-Section 3 of the [report](../report/REPORT.md) lists what the upstream dataset does not document, such as the pressure units and the sensor positions, and how this project measured what it needed from the files themselves.
+Section 3 of the [report](REPORT.md) lists what the upstream dataset does not document, such as the pressure units and the sensor positions, and how this project measured what it needed from the files themselves.
 
 ## 1.5 What the label really means
 
