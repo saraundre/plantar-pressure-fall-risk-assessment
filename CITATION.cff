@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you refer to this work, please cite it as below."
+title: "Fall-risk assessment from wearable plantar pressure"
+abstract: >-
+  Classification of Berg-defined fall-risk group from insole pressure
+  recordings of 48 older adults, with the train/test split treated as the
+  experimental variable rather than a fixed setting. On identical windows,
+  features and model, accuracy is 97.68 per cent when windows are shuffled and
+  63.92 per cent when each participant is kept on one side of the split, which
+  is what the task actually asks of a model.
+authors:
+  - family-names: Undre
+    given-names: Sara Sajid
+type: software
+repository-code: "https://github.com/saraundre/plantar-pressure-fall-risk-assessment"
+license: MIT
+date-released: "2026-12-18"
+keywords:
+  - fall risk
+  - plantar pressure
+  - wearable sensors
+  - data leakage
+  - machine learning
